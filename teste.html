@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Por que o cliente escolhe o outro? Teste de 1 minuto | DOS REIS</title>
+<meta name="description" content="Três perguntas para descobrir o que falta no seu negócio para o cliente escolher você. Para tatuador, marceneiro, desentupidora e todo pequeno negócio.">
+<meta property="og:title" content="Por que o cliente escolhe o outro?">
+<meta property="og:description" content="Teste de 1 minuto: descubra o que falta no seu negócio.">
+<meta property="og:image" content="https://renanlrs.github.io/dosreis-agencia/assets/logo-mark.webp">
+<link rel="icon" href="assets/logo-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#7CFF39;--bg:#040604;--t:#f4fff0;--t2:#b3c2ae;--l:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:400 17px/1.5 Inter,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:16px 20px}
+header img{width:40px;height:40px;object-fit:contain}
+header b{font-weight:700;line-height:1.1}header small{display:block;font-size:12px;font-weight:500;color:var(--t2)}
+.bar{height:4px;background:rgba(255,255,255,.1)}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .35s}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;justify-content:center}
+section{display:none}section.on{display:block;animation:e .35s ease-out}
+@keyframes e{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}.bar i{transition:none}}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,46px)}h2{font-size:clamp(25px,7vw,33px)}
+h1 em,h2 em{font-style:normal;color:var(--g)}
+p.s{color:var(--t2);margin:14px 0 24px}
+.op{display:grid;gap:10px;margin-top:22px}.op.d{grid-template-columns:1fr 1fr}
+button,.b{font:600 17px/1.3 Inter,sans-serif;color:var(--t);background:#0d120d;border:1px solid var(--l);border-radius:14px;padding:16px 18px;text-align:left;cursor:pointer;min-height:56px;text-decoration:none;display:block}
+button:hover{border-color:var(--g)}button:focus-visible,.b:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button small{display:block;font-weight:400;font-size:14px;color:var(--t2);margin-top:2px}
+.p{background:var(--g);color:#061003;border-color:var(--g);text-align:center;width:100%}
+.v{background:none;border:0;color:var(--t2);font-size:15px;font-weight:500;padding:14px 0;min-height:44px}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+input{width:100%;font:400 17px Inter,sans-serif;color:var(--t);background:#0d120d;border:1px solid var(--l);border-radius:12px;padding:15px}
+.er{color:#ff9d94;font-size:14px;margin-top:6px;min-height:20px}
+ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:16px;border:1px solid var(--l);border-radius:14px;background:#0a0e0a}
+li i{font-style:normal;font-weight:700;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#061003}
+li.n i{background:#ff6b60;color:#200402}li span{color:var(--t2);font-size:15px;display:block;margin-top:2px}
+footer{padding:20px;text-align:center;color:var(--t2);font-size:13px}
+</style>
+</head>
+<body>
+<header><img src="assets/logo-mark.webp" alt=""><b>DOS REIS<small>Soluções Digitais</small></b></header>
+<div class="bar"><i id="bar"></i></div>
+<main>
+<section data-s="0" class="on">
+  <h1>Por que o cliente escolhe <em>o outro?</em></h1>
+  <p class="s">São três coisas. Responda e veja quantas o seu negócio já tem. Leva um minuto.</p>
+  <h2 style="font-size:20px;letter-spacing:0">Qual é o seu negócio?</h2>
+  <div class="op d" data-k="nicho">
+    <button data-v="Tatuador">Tatuagem</button><button data-v="Marceneiro">Marcenaria</button>
+    <button data-v="Desentupidora">Desentupidora</button><button data-v="Outro">Outro negócio</button>
+  </div>
+</section>
+<section data-s="1"><h2 id="q1"></h2><div class="op" data-k="achado"><button data-v="1">Sim, eu apareço</button><button data-v="0">Não, ou nunca olhei</button></div><button class="v" data-volta>Voltar</button></section>
+<section data-s="2"><h2 id="q2"></h2><div class="op" data-k="confianca"><button data-v="1">Sim, está tudo num lugar só</button><button data-v="0">Não, mando foto solta na conversa</button></div><button class="v" data-volta>Voltar</button></section>
+<section data-s="3"><h2 id="q3"></h2><div class="op" data-k="resposta"><button data-v="1">Sim, alguém ou algo responde na hora</button><button data-v="0">Não, respondo quando dá</button></div><button class="v" data-volta>Voltar</button></section>
+<section data-s="4">
+  <h2 id="placar"></h2><ul id="lista"></ul>
+  <h2 style="font-size:21px;letter-spacing:0">Quando você quer resolver isso?</h2>
+  <div class="op" data-k="quando">
+    <button data-v="agora">Quero resolver agora<small>O Renan conversa com você e monta a proposta</small></button>
+    <button data-v="este mês">Ainda este mês</button>
+    <button data-v="pesquisando">Só estou olhando</button>
+  </div>
+</section>
+<section data-s="5">
+  <h2>Seu resultado vai para o <em>WhatsApp</em></h2>
+  <p class="s">Só falta saber com quem a gente fala.</p>
+  <form id="f" novalidate>
+    <div id="cx"><label for="ramo">Qual é o seu negócio?</label><input id="ramo" maxlength="60" placeholder="Ex.: oficina mecânica"></div>
+    <label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="40">
+    <label for="cidade">Sua cidade</label><input id="cidade" autocomplete="address-level2" maxlength="50">
+    <div class="er" id="er" role="alert"></div>
+    <button class="p" type="submit">Receber no WhatsApp</button>
+  </form>
+  <button class="v" data-volta>Voltar</button>
+</section>
+<section data-s="6">
+  <h2>Sem pressa. <em>Fique com isto.</em></h2>
+  <p class="s" id="dica"></p>
+  <a class="b p" href="index.html">Ver o que a DOS REIS faz</a>
+  <button class="v" id="mudei">Mudei de ideia, quero resolver agora</button>
+</section>
+</main>
+<footer>Suas respostas só saem daqui se você enviar pelo WhatsApp.</footer>
+<script>
+const WA='https://wa.me/5519988013439?text=';
+const T={
+ Tatuador:{q1:'Se alguém procurar “tatuador perto de mim” no Google, você aparece?',q2:'Seu portfólio está num link só, separado por estilo?',q3:'Você está tatuando e chega mensagem. O cliente recebe resposta na hora?',b:'tatuador'},
+ Marceneiro:{q1:'Se alguém procurar “marceneiro perto de mim” no Google, você aparece?',q2:'Seus móveis prontos estão num site ou link que você manda para o cliente?',q3:'Você está na serra e chega um pedido de orçamento. O cliente recebe resposta na hora?',b:'marceneiro'},
+ Desentupidora:{q1:'Se alguém procurar “desentupidora 24 horas” no Google, você aparece?',q2:'Quem te acha encontra avaliações, fotos e garantia num lugar só?',q3:'São onze da noite e chega um chamado. O cliente recebe resposta na hora?',b:'desentupidora'},
+ Outro:{q1:'Se alguém procurar o seu serviço no Google, na sua cidade, você aparece?',q2:'Seus trabalhos estão num site ou link que você manda para o cliente?',q3:'Você está ocupado e chega mensagem. O cliente recebe resposta na hora?',b:'o seu serviço'}};
+const TRES=[['achado','Ser achado','Você aparece quando procuram.','Quem procura não encontra você. O caminho é o perfil no Google e o anúncio local.'],
+ ['confianca','Passar confiança','Seu trabalho fala por você.','O cliente não vê seu trabalho antes de chamar. O caminho é um site com portfólio.'],
+ ['resposta','Responder na hora','Ninguém fica esperando.','O cliente espera e chama outro. O caminho é o atendimento automático no WhatsApp.']];
+const r={};let s=0;const $=q=>document.querySelector(q);
+const falta=()=>TRES.filter(t=>r[t[0]]!=='1');
+function ir(n){s=n;document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',+e.dataset.s===n));
+ $('#bar').style.width=Math.min(n,5)*20+'%';scrollTo(0,0);
+ if(n>0&&n<4)$('#q'+n).textContent=T[r.nicho]['q'+n];
+ if(n===4){const k=3-falta().length;$('#placar').innerHTML='Você já tem <em>'+k+' de 3</em>.';
+  $('#lista').innerHTML=TRES.map(t=>r[t[0]]==='1'?`<li><i aria-label="tem">✓</i><div><b>${t[1]}</b><span>${t[2]}</span></div></li>`:`<li class="n"><i aria-label="falta">!</i><div><b>${t[1]}</b><span>${t[3]}</span></div></li>`).join('')}
+ if(n===5)$('#cx').style.display=r.nicho==='Outro'?'':'none';
+ if(n===6)$('#dica').textContent='Hoje à noite, procure “'+T[r.nicho].b+'” no Google pelo celular de outra pessoa. Olhe quem aparece antes de você. É com esses que o seu cliente está falando.'}
+document.querySelectorAll('.op').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ r[o.dataset.k]=b.dataset.v;ir(o.dataset.k==='quando'?(b.dataset.v==='pesquisando'?6:5):s+1)}));
+document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=()=>ir(s-1));
+$('#mudei').onclick=()=>{r.quando='agora';ir(5)};
+$('#f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim().replace(/\s+/g,' '),ramo=r.nicho==='Outro'?v('#ramo'):r.nicho;
+ if(!v('#nome')||!v('#cidade')||!ramo){$('#er').textContent='Preencha os campos para a gente saber com quem fala.';return}
+ $('#er').textContent='';
+ const f=falta().map(t=>t[1].toLowerCase()).join(', ')||'nada, quero melhorar';
+ location.href=WA+encodeURIComponent(`Oi, DOS REIS! Fiz o teste do site.\nNome: ${v('#nome')}\nNegócio: ${ramo}\nCidade: ${v('#cidade')}\nFalta: ${f}\nQuando: ${r.quando}`)};
+const n=new URLSearchParams(location.search).get('n');
+const m={tatuador:'Tatuador',marceneiro:'Marceneiro',desentupidora:'Desentupidora'}[n];if(m){r.nicho=m;ir(1)}
+</script>
+</body>
+</html>
